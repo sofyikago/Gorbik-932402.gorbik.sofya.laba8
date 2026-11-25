@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Личный трекер задач с приоритетами и статусами">
+    <title>Трекер задач — Горбик Софья Алексеевна</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <h1>Трекер задач</h1>
+        <p>Личный список задач с приоритетами и статусами</p>
+    </header>
+
+    <main class="container">
+        <section class="panel" aria-labelledby="progress-heading">
+            <h2 id="progress-heading">Прогресс</h2>
+            <progress id="progress-bar" max="1" value="0" aria-describedby="progress-text"></progress>
+            <p id="progress-text" class="progress-text">Задач пока нет</p>
+        </section>
+
+        <section aria-labelledby="tasks-heading">
+            <div class="toolbar">
+                <h2 id="tasks-heading">Задачи</h2>
+                <button type="button" id="add-button" class="button button-primary" aria-haspopup="dialog">Добавить задачу</button>
+            </div>
+
+            <form id="filters" class="filters" aria-label="Фильтры и сортировка">
+                <div class="field">
+                    <label for="filter-status">Статус</label>
+                    <select id="filter-status" name="status">
+                        <option value="">Все</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="filter-priority">Приоритет</label>
+                    <select id="filter-priority" name="priority">
+                        <option value="">Все</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="sort-order">Сортировка</label>
+                    <select id="sort-order" name="sort">
+                        <option value="desc">Сначала новые</option>
+                        <option value="asc">Сначала старые</option>
+                    </select>
+                </div>
+            </form>
+
+            <p id="error-message" class="error" role="alert" hidden></p>
+            <p id="empty-message" class="empty" hidden>Задач не найдено</p>
+            <ul id="task-list" class="task-list" aria-live="polite"></ul>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Горбик Софья Алексеевна</p>
+    </footer>
+
+    <dialog id="task-dialog" aria-labelledby="dialog-title">
+        <form id="task-form" class="task-form">
+            <h2 id="dialog-title">Новая задача</h2>
+
+            <div class="field">
+                <label for="task-title">Название</label>
+                <input type="text" id="task-title" name="title" maxlength="200" required>
+            </div>
+
+            <div class="field">
+                <label for="task-description">Описание</label>
+                <textarea id="task-description" name="description" rows="3"></textarea>
+            </div>
+
+            <div class="field">
+                <label for="task-priority">Приоритет</label>
+                <select id="task-priority" name="priority" required></select>
+            </div>
+
+            <div class="field">
+                <label for="task-status">Статус</label>
+                <select id="task-status" name="status" required></select>
+            </div>
+
+            <p id="form-error" class="error" role="alert" hidden></p>
+
+            <div class="form-actions">
+                <button type="button" id="cancel-button" class="button">Отмена</button>
+                <button type="submit" class="button button-primary">Сохранить</button>
+            </div>
+        </form>
+    </dialog>
+
+    <template id="task-template">
+        <li>
+            <article class="task-card">
+                <div class="task-header">
+                    <h3 class="task-title"></h3>
+                    <span class="badge task-priority"></span>
+                </div>
+                <p class="task-description"></p>
+                <div class="task-meta">
+                    <span class="task-status"></span>
+                    <time class="task-date"></time>
+                </div>
+                <div class="task-actions">
+                    <button type="button" class="button" data-action="edit">Изменить</button>
+                    <button type="button" class="button button-danger" data-action="delete">Удалить</button>
+                </div>
+            </article>
+        </li>
+    </template>
+
+</body>
+</html>
